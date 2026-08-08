@@ -11,18 +11,18 @@ const { generateLlmsTxt, generateLlmsFullTxt } = require('./generators/llmsTxtGe
 const { generateEntityGraphJsonLd } = require('./generators/jsonLdGenerator');
 const { generateRobotsTxt, auditRobotsTxt } = require('./analyzers/crawlerAuditor');
 const { optimizeZeroClickSnippets } = require('./generators/snippetOptimizer');
+const { loadHistory, recordAuditSnapshot } = require('./analyzers/historyTracker');
 
 const TOOLS = [
   {
     name: 'audit_organic_seo',
-    description: 'Performs in-depth technical & on-page organic SEO evaluation (title, meta description, heading hierarchy, canonical, robots, opengraph, semantic HTML5, viewport).',
+    description: 'Performs in-depth technical & on-page organic SEO evaluation (title, meta description, heading hierarchy, canonical, robots, opengraph, semantic HTML5, viewport). Supports both raw HTML or live URL.',
     inputSchema: {
       type: 'object',
       properties: {
         html: { type: 'string', description: 'Raw HTML source or page snippet to analyze' },
-        url: { type: 'string', description: 'Optional target page URL' }
-      },
-      required: ['html']
+        url: { type: 'string', description: 'Target page URL to fetch or analyze' }
+      }
     }
   },
   {
@@ -137,13 +137,26 @@ const TOOLS = [
       },
       required: ['topic', 'summary']
     }
+  },
+  {
+    name: 'track_seo_history',
+    description: 'Retrieves historical SEO and GEO audit snapshots, tracking score improvements, resolved issues, and deltas over time across iterations.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        recordNewSnapshot: {
+          type: 'object',
+          description: 'Optional snapshot object to record to persistent history'
+        }
+      }
+    }
   }
 ];
 
-function handleToolCall(name, args = {}) {
+async function handleToolCall(name, args = {}) {
   switch (name) {
     case 'audit_organic_seo':
-      return analyzeOrganicSeo(args);
+      return await analyzeOrganicSeo(args);
     case 'score_geo_citability':
       return scoreGeoCitability(args.content || args);
     case 'generate_llms_txt':
@@ -161,6 +174,11 @@ function handleToolCall(name, args = {}) {
       };
     case 'optimize_zero_click_snippets':
       return optimizeZeroClickSnippets(args);
+    case 'track_seo_history':
+      if (args.recordNewSnapshot) {
+        return recordAuditSnapshot(args.recordNewSnapshot);
+      }
+      return loadHistory();
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
@@ -174,7 +192,7 @@ function startServer() {
     terminal: false
   });
 
-  rl.on('line', (line) => {
+  rl.on('line', async (line) => {
     if (!line.trim()) return;
     try {
       const request = JSON.parse(line);
@@ -205,7 +223,7 @@ function startServer() {
       } else if (method === 'tools/call') {
         const { name, arguments: toolArgs } = params || {};
         try {
-          const result = handleToolCall(name, toolArgs);
+          const result = await handleToolCall(name, toolArgs);
           response.result = {
             content: [
               {

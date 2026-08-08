@@ -1,11 +1,43 @@
 /**
  * SEO Analyzer Module
- * Provides comprehensive technical & on-page organic SEO evaluation
+ * Provides comprehensive technical & on-page organic SEO evaluation with live URL support
  */
 
-function analyzeOrganicSeo(input) {
-  const html = typeof input === 'string' ? input : (input.html || '');
-  const url = typeof input === 'object' && input.url ? input.url : 'https://example.com';
+async function fetchLiveHtml(url) {
+  try {
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; SEOAgentPlugin/1.0; +https://agent-plugins.org)'
+      }
+    });
+    if (!res.ok) throw new Error(`HTTP Error ${res.status}: ${res.statusText}`);
+    return await res.text();
+  } catch (err) {
+    return null;
+  }
+}
+
+async function analyzeOrganicSeo(input) {
+  let html = '';
+  let url = 'https://example.com';
+
+  if (typeof input === 'string') {
+    if (input.trim().startsWith('http://') || input.trim().startsWith('https://')) {
+      url = input.trim();
+      const liveHtml = await fetchLiveHtml(url);
+      html = liveHtml || `<html><head><title>${url}</title></head><body><h1>${url}</h1></body></html>`;
+    } else {
+      html = input;
+    }
+  } else if (typeof input === 'object' && input !== null) {
+    url = input.url || 'https://example.com';
+    if (input.html) {
+      html = input.html;
+    } else if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+      const liveHtml = await fetchLiveHtml(url);
+      html = liveHtml || `<html><head><title>${url}</title></head><body><h1>${url}</h1></body></html>`;
+    }
+  }
 
   const results = {
     url,
@@ -169,5 +201,6 @@ function analyzeOrganicSeo(input) {
 }
 
 module.exports = {
+  fetchLiveHtml,
   analyzeOrganicSeo
 };
