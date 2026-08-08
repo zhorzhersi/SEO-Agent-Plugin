@@ -1,0 +1,40 @@
+name: CI & Agent Plugin Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+
+    - name: Run Test Suite
+      run: node test/run-tests.js
+
+    - name: Validate Agent Plugin Manifest
+      run: |
+        node -e "
+          const fs = require('fs');
+          const p = JSON.parse(fs.readFileSync('plugin.json', 'utf8'));
+          if (p.\$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json') {
+            throw new Error('Invalid plugin.json schema');
+          }
+          const m = JSON.parse(fs.readFileSync('mcp.json', 'utf8'));
+          if (m.\$schema !== 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json') {
+            throw new Error('Invalid mcp.json schema');
+          }
+          console.log('Manifests are valid!');
+        "
