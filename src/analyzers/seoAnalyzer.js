@@ -25,16 +25,16 @@ function analyzeOrganicSeo(input) {
   const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
   const title = titleMatch ? titleMatch[1].trim() : null;
   if (!title) {
-    results.issues.push({ code: 'MISSING_TITLE', message: 'Nedostaje <title> tag. Kritično za organsko rangiranje.', priority: 'HIGH' });
+    results.issues.push({ code: 'MISSING_TITLE', message: 'Missing <title> tag. Critical for organic ranking and SERP display.', priority: 'HIGH' });
   } else if (title.length < 25) {
     points += 7;
-    results.warnings.push({ code: 'SHORT_TITLE', message: `Title je previše kratak (${title.length} karaktera). Preporučeno 50-60 karaktera.`, value: title });
+    results.warnings.push({ code: 'SHORT_TITLE', message: `Title is too short (${title.length} chars). Recommended: 50-60 characters.`, value: title });
   } else if (title.length > 65) {
     points += 10;
-    results.warnings.push({ code: 'LONG_TITLE', message: `Title prelazi preporučenu dužinu (${title.length} karaktera). Može doći do skraćivanja u SERP-u.`, value: title });
+    results.warnings.push({ code: 'LONG_TITLE', message: `Title exceeds optimal length (${title.length} chars). May be truncated in search results.`, value: title });
   } else {
     points += 15;
-    results.passed.push({ code: 'OPTIMAL_TITLE', message: `Title tag je optimalne dužine (${title.length} karaktera): "${title}"` });
+    results.passed.push({ code: 'OPTIMAL_TITLE', message: `Title tag length is optimal (${title.length} chars): "${title}"` });
   }
   results.metrics.title = title;
 
@@ -43,16 +43,16 @@ function analyzeOrganicSeo(input) {
                     html.match(/<meta[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i);
   const description = descMatch ? descMatch[1].trim() : null;
   if (!description) {
-    results.issues.push({ code: 'MISSING_META_DESCRIPTION', message: 'Nedostaje meta description. Pretraživači će generisati ad-hoc isečak.', priority: 'HIGH' });
+    results.issues.push({ code: 'MISSING_META_DESCRIPTION', message: 'Missing meta description. Search engines will auto-generate ad-hoc snippets.', priority: 'HIGH' });
   } else if (description.length < 80) {
     points += 7;
-    results.warnings.push({ code: 'SHORT_META_DESCRIPTION', message: `Meta opis je previše kratak (${description.length} karaktera). Preporučeno 120-160 karaktera.`, value: description });
+    results.warnings.push({ code: 'SHORT_META_DESCRIPTION', message: `Meta description is short (${description.length} chars). Recommended: 120-160 characters.`, value: description });
   } else if (description.length > 165) {
     points += 10;
-    results.warnings.push({ code: 'LONG_META_DESCRIPTION', message: `Meta opis je predugačak (${description.length} karaktera). Biće isečen u SERP-u.`, value: description });
+    results.warnings.push({ code: 'LONG_META_DESCRIPTION', message: `Meta description exceeds optimal length (${description.length} chars). May be truncated.`, value: description });
   } else {
     points += 15;
-    results.passed.push({ code: 'OPTIMAL_META_DESCRIPTION', message: `Meta description je optimalne dužine (${description.length} karaktera).` });
+    results.passed.push({ code: 'OPTIMAL_META_DESCRIPTION', message: `Meta description length is optimal (${description.length} chars).` });
   }
   results.metrics.description = description;
 
@@ -62,21 +62,21 @@ function analyzeOrganicSeo(input) {
   const h3Matches = [...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)];
 
   if (h1Matches.length === 0) {
-    results.issues.push({ code: 'MISSING_H1', message: 'Stranica nema nijedan <h1> naslov.', priority: 'HIGH' });
+    results.issues.push({ code: 'MISSING_H1', message: 'Page lacks an <h1> heading tag. Critical for page topic definition.', priority: 'HIGH' });
   } else if (h1Matches.length > 1) {
     points += 8;
-    results.warnings.push({ code: 'MULTIPLE_H1', message: `Detektovano ${h1Matches.length} <h1> tagova. Preporučuje se tačno jedan primarni H1 po stranici.` });
+    results.warnings.push({ code: 'MULTIPLE_H1', message: `Detected ${h1Matches.length} <h1> tags. Recommended: exactly one primary H1 per page.` });
   } else {
     points += 12;
-    results.passed.push({ code: 'SINGLE_H1', message: `Pravilno konfigurisan jedan primarni <h1> naslov: "${h1Matches[0][1].replace(/<[^>]+>/g, '').trim()}"` });
+    results.passed.push({ code: 'SINGLE_H1', message: `Correct single primary <h1> heading: "${h1Matches[0][1].replace(/<[^>]+>/g, '').trim()}"` });
   }
 
   if (h2Matches.length >= 2) {
     points += 8;
-    results.passed.push({ code: 'GOOD_HEADING_STRUCTURE', message: `Odlična struktura podnaslova: ${h2Matches.length} H2 i ${h3Matches.length} H3 naslova.` });
+    results.passed.push({ code: 'GOOD_HEADING_STRUCTURE', message: `Strong subheading structure: ${h2Matches.length} H2 and ${h3Matches.length} H3 elements.` });
   } else {
     points += 4;
-    results.warnings.push({ code: 'FEW_H2_HEADINGS', message: 'Mali broj <h2> naslova. Strukturisanje sadržaja podnaslovima pomaže i korisnicima i botovima.' });
+    results.warnings.push({ code: 'FEW_H2_HEADINGS', message: 'Low count of <h2> subheadings. Breaking content into logical sections helps crawlers and users.' });
   }
 
   results.metrics.headings = {
@@ -91,22 +91,22 @@ function analyzeOrganicSeo(input) {
 
   if (canonicalMatch) {
     points += 10;
-    results.passed.push({ code: 'CANONICAL_PRESENT', message: `Canonical URL pravilno postavljen: ${canonicalMatch[1]}` });
+    results.passed.push({ code: 'CANONICAL_PRESENT', message: `Canonical URL correctly defined: ${canonicalMatch[1]}` });
   } else {
-    results.warnings.push({ code: 'MISSING_CANONICAL', message: 'Nije pronađen canonical link tag. Rizik od dupliranog sadržaja.' });
+    results.warnings.push({ code: 'MISSING_CANONICAL', message: 'Missing canonical link tag. Risk of duplicate content ambiguity.' });
   }
 
   if (robotsMatch) {
     const robotsContent = robotsMatch[1].toLowerCase();
     if (robotsContent.includes('noindex')) {
-      results.issues.push({ code: 'ROBOTS_NOINDEX', message: 'UPOZORENJE: Robots meta tag sadrži "noindex"! Pretraživači neće indeksirati stranicu.', priority: 'CRITICAL' });
+      results.issues.push({ code: 'ROBOTS_NOINDEX', message: 'WARNING: Robots meta tag contains "noindex"! Search engines will not index this page.', priority: 'CRITICAL' });
     } else {
       points += 5;
-      results.passed.push({ code: 'ROBOTS_INDEXABLE', message: `Robots meta direktiva je indeksibilna: ${robotsMatch[1]}` });
+      results.passed.push({ code: 'ROBOTS_INDEXABLE', message: `Robots meta tag permits indexing: ${robotsMatch[1]}` });
     }
   } else {
     points += 5;
-    results.passed.push({ code: 'DEFAULT_ROBOTS', message: 'Robots meta tag nije eksplicitno postavljen (podrazumeva se index, follow).' });
+    results.passed.push({ code: 'DEFAULT_ROBOTS', message: 'Robots meta tag defaults to index, follow.' });
   }
 
   // 5. OpenGraph & Social Cards (15 pts)
@@ -123,9 +123,9 @@ function analyzeOrganicSeo(input) {
   points += ogScore;
 
   if (ogScore >= 12) {
-    results.passed.push({ code: 'RICH_SOCIAL_META', message: 'Odlično konfigurisani OpenGraph i Twitter Card meta tagovi.' });
+    results.passed.push({ code: 'RICH_SOCIAL_META', message: 'OpenGraph and Twitter Card social metadata are fully configured.' });
   } else {
-    results.warnings.push({ code: 'INCOMPLETE_SOCIAL_META', message: `Društveni meta podaci su delimični (og:image: ${!!ogImage}, og:title: ${!!ogTitle}, twitter:card: ${!!twitterCard}).` });
+    results.warnings.push({ code: 'INCOMPLETE_SOCIAL_META', message: `Partial social metadata (og:image: ${!!ogImage}, og:title: ${!!ogTitle}, twitter:card: ${!!twitterCard}).` });
   }
 
   // 6. Viewport & Semantic HTML5 (10 pts)
@@ -134,25 +134,25 @@ function analyzeOrganicSeo(input) {
 
   if (viewportMatch) {
     points += 5;
-    results.passed.push({ code: 'MOBILE_VIEWPORT', message: 'Mobilni viewport tag je prisutan (Mobile-First indexing ready).' });
+    results.passed.push({ code: 'MOBILE_VIEWPORT', message: 'Mobile viewport tag is present (Mobile-First indexing ready).' });
   } else {
-    results.issues.push({ code: 'MISSING_VIEWPORT', message: 'Nedostaje viewport meta tag. Sajt nije optimizovan za mobilne uređaje.', priority: 'HIGH' });
+    results.issues.push({ code: 'MISSING_VIEWPORT', message: 'Missing viewport meta tag. Page is not mobile responsive.', priority: 'HIGH' });
   }
 
   if (hasSemanticTags) {
     points += 5;
-    results.passed.push({ code: 'SEMANTIC_HTML5', message: 'Detektovani moderni semantički HTML5 elementi (<main>, <article>, <section>, itd.).' });
+    results.passed.push({ code: 'SEMANTIC_HTML5', message: 'Modern semantic HTML5 structural elements detected (<main>, <article>, <section>, etc.).' });
   } else {
-    results.warnings.push({ code: 'NON_SEMANTIC_DOM', message: 'Dominiraju generički <div> elementi. Korišćenje <main>, <article> i <section> pomaže parserima.' });
+    results.warnings.push({ code: 'NON_SEMANTIC_DOM', message: 'Generic <div> tags dominate the DOM. Semantic tags enhance parser understanding.' });
   }
 
   // 7. Structured Data / JSON-LD Check (10 pts)
   const jsonLdMatches = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (jsonLdMatches.length > 0) {
     points += 10;
-    results.passed.push({ code: 'STRUCTURED_DATA_DETECTED', message: `Pronađeno ${jsonLdMatches.length} JSON-LD blokova strukturisanih podataka.` });
+    results.passed.push({ code: 'STRUCTURED_DATA_DETECTED', message: `Found ${jsonLdMatches.length} JSON-LD structured data block(s).` });
   } else {
-    results.warnings.push({ code: 'NO_STRUCTURED_DATA', message: 'Nije detektovan JSON-LD schema markup. Preporučuje se dodavanje Organization, Article ili WebSite šeme.' });
+    results.warnings.push({ code: 'NO_STRUCTURED_DATA', message: 'No JSON-LD schema markup detected. Recommended: embed Organization, Article, or WebSite schema.' });
   }
 
   // Final score calculation
@@ -163,7 +163,7 @@ function analyzeOrganicSeo(input) {
   else if (results.score >= 50) results.grade = 'C';
   else results.grade = 'D / F';
 
-  results.summary = `Organski SEO Score: ${results.score}/100 (Ocena ${results.grade}). Prošlo ${results.passed.length} provera, ${results.warnings.length} upozorenja, ${results.issues.length} kritičnih problema.`;
+  results.summary = `Organic SEO Score: ${results.score}/100 (Grade ${results.grade}). Passed ${results.passed.length} audits, ${results.warnings.length} warnings, ${results.issues.length} critical issues.`;
 
   return results;
 }

@@ -22,7 +22,7 @@ In 2026, research indicates that over 45.8% of commercial search queries trigger
 While traditional SEO focuses on keyword stuffing and acquiring backlinks to rank on page 1 of search engine results pages (SERPs), GEO optimizes the semantic clarity, factual density, and structured data hierarchy to become the primary reference cited by LLMs.
 
 ### Key Factors for High Citability:
-1. **Direct Answer Clarity**: Placing a 45-55 word definitive answer immediately at the beginning.
+1. **Direct Answer Clarity**: Placing a 45-55 word definitive answer immediately in the hero paragraph.
 2. **Factual & Quantitative Density**: Incorporating verifiable benchmarks, percentages (e.g. 300% improvement), and exact statistics.
 3. **Structured Entity Triples**: Embedding JSON-LD schema with Wikidata and authoritative entity sameAs links.
 4. **Standard llms.txt index**: Hosting standard documentation indices on domain roots.
@@ -80,7 +80,7 @@ function analyzeGeo() {
   const words = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(w => w.length > 0);
   const totalWords = words.length;
 
-  const numbersAndStats = text.match(/\b\d+(\.\d+)?%?|\b(202[0-9]|19[0-9]{2})\b|\b(milion|USD|EUR|\$|€)\b/gi) || [];
+  const numbersAndStats = text.match(/\b\d+(\.\d+)?%?|\b(202[0-9]|19[0-9]{2})\b|\b(million|billion|USD|EUR|\$|€|percent)\b/gi) || [];
   const factRatio = parseFloat(((numbersAndStats.length / (totalWords || 1)) * 100).toFixed(1));
   const questionHeadings = (text.match(/\?[^.\n]*/g) || []).length;
   const hasLists = /[-*•\d+.]\s+/m.test(text);
@@ -108,9 +108,9 @@ function analyzeGeo() {
 
   const container = document.getElementById('geoInsights');
   container.innerHTML = `
-    <div class="insight-item insight-pass">✓ Visoka činjenična gustina (${numbersAndStats.length} merljivih podataka). Povećava verovatnoću AI citiranja.</div>
-    <div class="insight-item insight-pass">✓ Q&A naslovi (${questionHeadings} pitanja) omogućavaju direktno mapiranje korisničkog intetna.</div>
-    <div class="insight-item insight-pass">✓ Strukturisane numerisane liste pružaju sažet RAG kontekst.</div>
+    <div class="insight-item insight-pass">✓ High factual density (${numbersAndStats.length} verifiable data points). Maximizes LLM citation frequency.</div>
+    <div class="insight-item insight-pass">✓ Natural question headings (${questionHeadings} questions) enable direct conversational mapping.</div>
+    <div class="insight-item insight-pass">✓ Structured lists and comparative formatting provide high-precision RAG context.</div>
   `;
 }
 
@@ -126,26 +126,26 @@ function analyzeSeo() {
 
   if (titleMatch) {
     score += 20;
-    breakdown.push(`<div class="insight-item insight-pass">✓ Optimalan Title tag (${titleMatch[1].length} karaktera): "${titleMatch[1]}"</div>`);
+    breakdown.push(`<div class="insight-item insight-pass">✓ Optimal Title tag (${titleMatch[1].length} chars): "${titleMatch[1]}"</div>`);
   } else {
-    breakdown.push(`<div class="insight-item insight-issue">✗ Nedostaje Title tag.</div>`);
+    breakdown.push(`<div class="insight-item insight-issue">✗ Missing Title tag.</div>`);
   }
 
   if (descMatch) {
     score += 20;
-    breakdown.push(`<div class="insight-item insight-pass">✓ Meta Description prisutan (${descMatch[1].length} karaktera).</div>`);
+    breakdown.push(`<div class="insight-item insight-pass">✓ Meta Description configured (${descMatch[1].length} chars).</div>`);
   } else {
-    breakdown.push(`<div class="insight-item insight-warn">⚠ Preporučuje se meta description od 120-160 karaktera.</div>`);
+    breakdown.push(`<div class="insight-item insight-warn">⚠ Recommended: meta description between 120-160 characters.</div>`);
   }
 
   if (canonicalMatch) {
     score += 15;
-    breakdown.push(`<div class="insight-item insight-pass">✓ Canonical URL postavljen: ${canonicalMatch[1]}</div>`);
+    breakdown.push(`<div class="insight-item insight-pass">✓ Canonical URL defined: ${canonicalMatch[1]}</div>`);
   }
 
   if (html.includes('og:title')) {
     score += 15;
-    breakdown.push(`<div class="insight-item insight-pass">✓ OpenGraph i Social Card meta podaci konfigurisani.</div>`);
+    breakdown.push(`<div class="insight-item insight-pass">✓ OpenGraph and Twitter Card social metadata configured.</div>`);
   }
 
   score = Math.min(100, score);
@@ -218,16 +218,16 @@ function generateSnippets() {
   const container = document.getElementById('snippetFormatsContainer');
   container.innerHTML = `
     <div class="snippet-box">
-      <div class="snippet-title">1. DIRECT DEFINITION SNIPPET (Target: 45-55 reči):</div>
-      <div class="snippet-content"><strong>${topic}</strong> ${summary} Ovaj format omogućava pretraživačima da bez odlaganja prepoznaju primarnu definiciju i prikažu je na vrhu stranice rezultata.</div>
+      <div class="snippet-title">1. DIRECT DEFINITION SNIPPET (Target: 45-55 words):</div>
+      <div class="snippet-content"><strong>${topic}</strong> ${summary} This format ensures search engines recognize the primary definition without delay and feature it as a direct answer block.</div>
     </div>
     <div class="snippet-box">
-      <div class="snippet-title">2. KORAK-PO-KORAK AEO LISTA:</div>
+      <div class="snippet-title">2. STEP-BY-STEP PROCEDURAL LIST:</div>
       <div class="snippet-content">
-        1. <strong>Definicija</strong>: Formulisati jasnu uvodnu rečenicu.<br/>
-        2. <strong>Činjenice</strong>: Dodati merljive podatke i procente.<br/>
-        3. <strong>Shema</strong>: Povezati JSON-LD entity graph.<br/>
-        4. <strong>Indeks</strong>: Objaviti llms.txt na korenu domena.
+        1. <strong>Direct Definition</strong>: Formulate a clear 45-55 word opening sentence.<br/>
+        2. <strong>Factual Grounding</strong>: Incorporate verified metrics and benchmarks.<br/>
+        3. <strong>Knowledge Graph</strong>: Connect JSON-LD entity graph triples.<br/>
+        4. <strong>llms.txt Index</strong>: Deploy a standard llms.txt at your domain root.
       </div>
     </div>
   `;
@@ -249,7 +249,7 @@ function setupCopy(btnId, codeId) {
       const code = document.getElementById(codeId).innerText;
       navigator.clipboard.writeText(code);
       const originalText = btn.innerText;
-      btn.innerText = '✓ Kopirano!';
+      btn.innerText = '✓ Copied!';
       setTimeout(() => btn.innerText = originalText, 1500);
     });
   }

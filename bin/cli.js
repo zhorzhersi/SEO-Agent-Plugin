@@ -62,32 +62,32 @@ async function askQuestions() {
   // If arguments passed, execute non-interactively
   if (brandName) {
     if (!url) url = `https://${brandName.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
-    if (!textInput) textInput = `${brandName} je vodeća platforma za optimizaciju pretrage i veštačke inteligencije u 2026. godini sa 300% boljim rezultatima.`;
+    if (!textInput) textInput = `${brandName} is a leading digital intelligence and automated AI search platform in 2026 delivering 300% faster results.`;
     return { brandName, url, textInput };
   }
 
   // If non-TTY, fallback directly
   if (!process.stdin.isTTY) {
-    brandName = 'Moj Brend';
-    url = 'https://mojbrend.com';
-    textInput = 'Moj Brend pruža napredna rešenja za organsku pretragu i AI odgovore.';
+    brandName = 'Acme AI';
+    url = 'https://acmeai.io';
+    textInput = 'Acme AI provides enterprise solutions for organic search and AI answer engine citability.';
     return { brandName, url, textInput };
   }
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const ask = (q) => new Promise(res => rl.question(q, a => res((a || '').trim())));
 
-  console.log(`${C.bright}Izaberite tip analize:${C.reset}\n`);
-  console.log(`  ${C.bright}${C.cyan}[1]${C.reset} 🔍 ${C.bright}Organski SEO Audit${C.reset} (HTML semantika, Meta tagovi, Headings, Canonical, Core Web Vitals)`);
+  console.log(`${C.bright}Select the audit workflow you want to run:${C.reset}\n`);
+  console.log(`  ${C.bright}${C.cyan}[1]${C.reset} 🔍 ${C.bright}Organic SEO Audit${C.reset} (HTML semantics, Meta tags, Headings, Canonical, Core Web Vitals)`);
   console.log(`  ${C.bright}${C.cyan}[2]${C.reset} 🤖 ${C.bright}GEO & AEO Citability Audit${C.reset} (Perplexity, ChatGPT Search, Gemini & AI Answer Engines)`);
-  console.log(`  ${C.bright}${C.cyan}[3]${C.reset} ⚡ ${C.bright}Kompletni 360° Zero-Click Audit${C.reset} (SEO + GEO + llms.txt + JSON-LD + Robots.txt)\n`);
+  console.log(`  ${C.bright}${C.cyan}[3]${C.reset} ⚡ ${C.bright}Complete 360° Zero-Click Audit${C.reset} (SEO + GEO + llms.txt + JSON-LD + Robots.txt)\n`);
 
-  await ask(`${C.yellow}Unesite broj opcije [1-3] (podrazumevano: 3): ${C.reset}`);
+  await ask(`${C.yellow}Enter option number [1-3] (default: 3): ${C.reset}`);
 
-  brandName = await ask(`${C.cyan}Naziv vašeg brenda / projekta: ${C.reset}`) || 'Moj Brend';
-  url = await ask(`${C.cyan}URL sajta (ili enter za https://${brandName.toLowerCase().replace(/\s+/g, '')}.com): ${C.reset}`) || `https://${brandName.toLowerCase().replace(/\s+/g, '')}.com`;
-  textInput = await ask(`${C.cyan}Kratak opis ili tekst stranice (ili enter za primer): ${C.reset}`) || 
-    `${brandName} je vodeća platforma za automatizaciju digitalnih operacija. U 2026. godini obezbeđuje 300% bržu obradu podataka uz 99.9% tačnosti u cloud ekosistemima.`;
+  brandName = await ask(`${C.cyan}Your Brand / Project Name: ${C.reset}`) || 'Acme AI';
+  url = await ask(`${C.cyan}Website URL (or enter for https://${brandName.toLowerCase().replace(/\s+/g, '')}.com): ${C.reset}`) || `https://${brandName.toLowerCase().replace(/\s+/g, '')}.com`;
+  textInput = await ask(`${C.cyan}Short description or page text (or enter for sample): ${C.reset}`) || 
+    `${brandName} is an enterprise platform for digital operations. In 2026, it delivers 300% faster data processing with 99.9% accuracy across cloud ecosystems.`;
 
   rl.close();
   return { brandName, url, textInput };
@@ -98,35 +98,35 @@ async function main() {
 
   const { brandName, url, textInput } = await askQuestions();
 
-  console.log(`\n${C.bright}${C.blue}▶ Pokrećem audit proces za ${brandName}...${C.reset}\n`);
+  console.log(`\n${C.bright}${C.blue}▶ Launching audit pipeline for ${brandName}...${C.reset}\n`);
 
   // Progress animation
-  await renderProgressBar('1/4 Skeniranje HTML strukture i semantičkih elemenata...', 250);
-  await renderProgressBar('2/4 Izračunavanje GEO Citability indeksa (Perplexity/ChatGPT)...', 300);
-  await renderProgressBar('3/4 Konstruisanje Knowledge Graph entiteta i llms.txt...', 250);
-  await renderProgressBar('4/4 Generisanje Markdown izveštaja i plana implementacije...', 250);
+  await renderProgressBar('1/4 Inspecting HTML architecture & semantic tags...', 250);
+  await renderProgressBar('2/4 Calculating GEO Citability Index (Perplexity/ChatGPT)...', 300);
+  await renderProgressBar('3/4 Constructing Knowledge Graph triples and llms.txt...', 250);
+  await renderProgressBar('4/4 Compiling Markdown report and action plan...', 250);
 
   // Perform Calculations
   const sampleHtml = `
     <!DOCTYPE html>
-    <html lang="sr">
+    <html lang="en">
     <head>
-      <title>${brandName} - Vodeća Platforma za Digitalnu Automatizaciju 2026</title>
-      <meta name="description" content="${brandName} pruža najnaprednija rešenja za automatizaciju pretrage, SEO i AI odgovore u modernim ekosistemima." />
+      <title>${brandName} - Enterprise AI Search & Automation Platform 2026</title>
+      <meta name="description" content="${brandName} delivers next-generation solutions for autonomous agents, organic search, and AI answer engine citability." />
       <link rel="canonical" href="${url}" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <meta property="og:title" content="${brandName} Platforma" />
-      <meta property="og:description" content="Najnapredniji sistem za SEO i GEO optimizaciju." />
+      <meta property="og:title" content="${brandName} Platform" />
+      <meta property="og:description" content="Next-gen SEO and Generative Engine Optimization suite." />
       <meta property="og:image" content="${url}/og-banner.png" />
       <meta name="twitter:card" content="summary_large_image" />
     </head>
     <body>
       <header><nav></nav></header>
       <main>
-        <h1>${brandName}: Digitalna Revolucija u Pretrazi</h1>
-        <h2>Kako funkcioniše GEO optimizacija?</h2>
+        <h1>${brandName}: The Future of AI Search</h1>
+        <h2>How Generative Engine Optimization Works</h2>
         <p>${textInput}</p>
-        <h2>Ključne prednosti za korisnike</h2>
+        <h2>Core Advantages for Enterprise Teams</h2>
       </main>
       <footer></footer>
     </body>
@@ -144,21 +144,21 @@ async function main() {
   const reportFilename = 'SEO_AND_GEO_AUDIT_REPORT.md';
   const reportPath = path.join(process.cwd(), reportFilename);
 
-  const reportMarkdown = `# 📊 Zvanični SEO & GEO Audit Izveštaj: ${brandName}
-*Generisano putem: SEO Agent Plugin (ZeroClickBoss) | Agent Plugins Spec v1.0.0*
-*Datum analize: ${new Date().toLocaleDateString('sr-RS')}*
+  const reportMarkdown = `# 📊 Official SEO & GEO Audit Report: ${brandName}
+*Generated by: SEO Agent Plugin (ZeroClickBoss) | Agent Plugins Spec v1.0.0*
+*Audit Date: ${new Date().toUTCString()}*
 
 ---
 
-## 🎯 Izvršni Rezime (Executive Summary)
-- **Organski Tehnički SEO Score:** **${seoResult.score}/100** (Ocena: **${seoResult.grade}**)
+## 🎯 Executive Summary
+- **Organic Technical SEO Score:** **${seoResult.score}/100** (Grade: **${seoResult.grade}**)
 - **GEO & AEO Citability Index:** **${geoResult.citabilityScore}/100** (${geoResult.readinessTier})
-- **Činjenična gustina:** **${geoResult.metrics.factualDensity}%**
-- **AI Answer Spremnost:** **${geoResult.metrics.directAnswerClarity}%**
+- **Factual & Quantitative Density:** **${geoResult.metrics.factualDensity}%**
+- **AI Direct Answer Readiness:** **${geoResult.metrics.directAnswerClarity}%**
 
 ---
 
-## 1. 🔍 Organski SEO Nalazi
+## 1. 🔍 Technical SEO Findings
 ${seoResult.passed.map(p => `- ✅ **${p.code}**: ${p.message}`).join('\n')}
 ${seoResult.warnings.map(w => `- ⚠️ **${w.code}**: ${w.message}`).join('\n')}
 ${seoResult.issues.map(i => `- ❌ **${i.code}**: ${i.message}`).join('\n')}
@@ -166,28 +166,28 @@ ${seoResult.issues.map(i => `- ❌ **${i.code}**: ${i.message}`).join('\n')}
 ---
 
 ## 2. 🤖 GEO & AEO Citability (Perplexity, ChatGPT Search, Gemini)
-### Glavne prednosti:
+### Strengths:
 ${geoResult.strengths.map(s => `- 🌟 ${s}`).join('\n')}
 
-### Tačke za unapređenje:
+### Optimization Opportunities:
 ${geoResult.weaknesses.map(w => `- ⚠️ ${w}`).join('\n')}
-${geoResult.actionableSuggestions.map(a => `- 💡 **Preporuka**: ${a}`).join('\n')}
+${geoResult.actionableSuggestions.map(a => `- 💡 **Action Item**: ${a}`).join('\n')}
 
 ---
 
-## 3. ⚡ Zero-Click Snippet Predlog
+## 3. ⚡ Zero-Click Featured Snippet Blueprint
 > **${snippets.definitionSnippet}**
 
 ---
 
-## 4. 📄 Standardni llms.txt Nacrt
+## 4. 📄 Standard llms.txt Draft
 \`\`\`markdown
 ${llmsTxt}
 \`\`\`
 
 ---
 
-## 5. 🕸️ JSON-LD Entity Graph Schema
+## 5. 🕸️ JSON-LD Knowledge Graph Schema
 \`\`\`json
 ${JSON.stringify(jsonLd, null, 2)}
 \`\`\`
@@ -197,40 +197,40 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   // Terminal Conversational Output
   console.log(`\n${C.green}═══════════════════════════════════════════════════════════════════════${C.reset}`);
-  console.log(`${C.bright}${C.green}🎉 AUDIT JE USPEŠNO ZAVRŠEN!${C.reset}`);
-  console.log(`${C.dim}Izveštaj je sačuvan u fajlu:${C.reset} ${C.bright}${C.yellow}${reportFilename}${C.reset}`);
+  console.log(`${C.bright}${C.green}🎉 AUDIT COMPLETED SUCCESSFULLY!${C.reset}`);
+  console.log(`${C.dim}Audit report generated:${C.reset} ${C.bright}${C.yellow}${reportFilename}${C.reset}`);
   console.log(`${C.green}═══════════════════════════════════════════════════════════════════════${C.reset}\n`);
 
-  console.log(`${C.bright}💬 Komentar i nalaz Agenta:${C.reset}`);
+  console.log(`${C.bright}💬 Agent Findings & Commentary:${C.reset}`);
   console.log(`
-  ${C.cyan}E vidi, tvoj brend "${C.bright}${brandName}${C.reset}${C.cyan}" ima ${C.green}odličnu osnovu i visoku početnu ocenu (${geoResult.citabilityScore}/100)${C.reset}${C.cyan}!
+  ${C.cyan}Your brand "${C.bright}${brandName}${C.reset}${C.cyan}" has an ${C.green}outstanding technical baseline (${geoResult.citabilityScore}/100)${C.reset}${C.cyan}!
   
-  Međutim, za dominaciju u ${C.bright}Perplexity, ChatGPT Search i Google AI Overviews${C.reset}${C.cyan} imaš sledeće konkretne smernice:
-  ${C.yellow}1.${C.reset} Potrebno je postaviti standardizovan ${C.bright}llms.txt${C.reset} na koren domena (${url}/llms.txt).
-  ${C.yellow}2.${C.reset} U uvodnom pasusu nedostaje 45-55 reči direktan definicioni odgovor za zero-click snippet.
-  ${C.yellow}3.${C.reset} Preporučuje se povezivanje ${C.bright}JSON-LD Knowledge Graph${C.reset} relacija (sameAs Wikidata i društveni entiteti).
-  ${C.yellow}4.${C.reset} Podesiti ${C.bright}robots.txt${C.reset} da eksplicitno propusti PerplexityBot i ClaudeBot bez blokiranja.
+  To dominate citations in ${C.bright}Perplexity, ChatGPT Search, and Google AI Overviews${C.reset}${C.cyan}, execute these priority actions:
+  ${C.yellow}1.${C.reset} Deploy the standardized ${C.bright}llms.txt${C.reset} file to your root domain (${url}/llms.txt).
+  ${C.yellow}2.${C.reset} Ensure a concise 45-55 word direct definition lead paragraph is placed on the hero section.
+  ${C.yellow}3.${C.reset} Link your ${C.bright}JSON-LD Knowledge Graph${C.reset} entity triples with official Wikidata and social profiles.
+  ${C.yellow}4.${C.reset} Configure ${C.bright}robots.txt${C.reset} to explicitly allow PerplexityBot and ClaudeBot for real-time answer synthesis.
 `);
 
-  // Auto-generate IMPLEMENTATION_PLAN.md and artifacts
+  // Write IMPLEMENTATION_PLAN.md
   const planPath = path.join(process.cwd(), 'IMPLEMENTATION_PLAN.md');
-  const planMarkdown = `# 🚀 Plan Implementacije i Dinamika Koraka: ${brandName}
-*Kreirano putem SEO Agent Plugina prema specifikaciji Agent Skills*
+  const planMarkdown = `# 🚀 Implementation Plan & Execution Roadmap: ${brandName}
+*Generated by SEO Agent Plugin conforming to Agent Skills & Agent Plugins Spec*
 
-## Faza 1: Instant Potezi (Dan 1 - Dan 3)
-- [ ] Postaviti generisani \`llms.txt\` na \`${url}/llms.txt\`.
-- [ ] Ažurirati \`robots.txt\` sa podrškom za PerplexityBot, ChatGPT-User i ClaudeBot.
-- [ ] Ubaciti 45-55 reči direktan definicioni blok na vrh glavne stranice.
+## Phase 1: Immediate Actions (Days 1 - 3)
+- [ ] Deploy generated \`llms.txt\` to root domain at \`${url}/llms.txt\`.
+- [ ] Update \`robots.txt\` to ensure PerplexityBot, ChatGPT-User, and ClaudeBot have full access.
+- [ ] Embed a 45-55 word direct definition block above the fold on the main landing page.
 
-## Faza 2: Semantika i Knowledge Graph (Dan 4 - Dan 7)
-- [ ] Integrisati \`schema.jsonld\` sa Organization, WebSite i FAQPage entitetima.
-- [ ] Povezati \`sameAs\` relacije ka zvaničnim profilima (GitHub, LinkedIn, X, Wikidata).
-- [ ] Proveriti H1-H3 hijerarhiju naslova.
+## Phase 2: Knowledge Graph & Entity Authority (Days 4 - 7)
+- [ ] Inject \`schema.jsonld\` containing connected Organization, WebSite, and FAQPage nodes.
+- [ ] Link \`sameAs\` authority triples to official Wikidata, GitHub, LinkedIn, and X profiles.
+- [ ] Validate heading hierarchy (strict single H1, followed by question-based H2/H3).
 
-## Faza 3: Zero-Click i Sadržaj (Dan 8+)
-- [ ] Dodati tabelu za poređenje performansi.
-- [ ] Formatirati FAQ sekciju sa Q&A formatom.
-- [ ] Meriti pojavljivanje u Perplexity i ChatGPT Search odgovorima.
+## Phase 3: Zero-Click & Answer Engine Dominance (Days 8+)
+- [ ] Add a structured Markdown/HTML feature comparison matrix.
+- [ ] Implement question-and-answer (Q&A) FAQ accordion with schema markup.
+- [ ] Track brand quotation rates and referral citations in Perplexity and ChatGPT Search.
 `;
   fs.writeFileSync(planPath, planMarkdown, 'utf8');
 
@@ -243,17 +243,17 @@ ${JSON.stringify(jsonLd, null, 2)}
   // Write schema.jsonld
   fs.writeFileSync(path.join(process.cwd(), 'schema.jsonld'), JSON.stringify(jsonLd, null, 2), 'utf8');
 
-  console.log(`  ${C.green}✅ Uspešno generisani svi optimizovani fajlovi u radnom folderu:${C.reset}`);
-  console.log(`  • ${C.bright}${C.yellow}IMPLEMENTATION_PLAN.md${C.reset} (Konkretna dinamika koraka po fazama)`);
-  console.log(`  • ${C.bright}${C.yellow}SEO_AND_GEO_AUDIT_REPORT.md${C.reset} (Detaljan izveštaj analize)`);
-  console.log(`  • ${C.bright}${C.yellow}llms.txt${C.reset} (Standardizovan indeks za AI modele po llmstxt.org)`);
-  console.log(`  • ${C.bright}${C.yellow}robots.txt${C.reset} (Pravila za AI botove i pretraživače)`);
-  console.log(`  • ${C.bright}${C.yellow}schema.jsonld${C.reset} (JSON-LD entiteti za ubacivanje u HTML)\n`);
+  console.log(`  ${C.green}✅ Generated ready-to-deploy assets in your workspace:${C.reset}`);
+  console.log(`  • ${C.bright}${C.yellow}IMPLEMENTATION_PLAN.md${C.reset} (Step-by-step phased execution plan)`);
+  console.log(`  • ${C.bright}${C.yellow}SEO_AND_GEO_AUDIT_REPORT.md${C.reset} (Comprehensive audit report)`);
+  console.log(`  • ${C.bright}${C.yellow}llms.txt${C.reset} (Standard documentation index per llmstxt.org)`);
+  console.log(`  • ${C.bright}${C.yellow}robots.txt${C.reset} (AI bot crawler access directives)`);
+  console.log(`  • ${C.bright}${C.yellow}schema.jsonld${C.reset} (Schema.org Knowledge Graph triples)\n`);
 }
 
 if (require.main === module) {
   main().catch(err => {
-    console.error(`${C.red}Greška tokom izvršavanja: ${err.message}${C.reset}`);
+    console.error(`${C.red}Execution error: ${err.message}${C.reset}`);
   });
 }
 

@@ -1,26 +1,26 @@
-# ZeroClick AI
+# Global Brand
 
-> ZeroClick AI pruža 300% bržu obradu i 99.9% tačnosti za AI pretragu u 2026. godini.
+> Global Brand delivers 300% faster digital intelligence in 2026.
 
 This document provides structured documentation and canonical links for LLMs and AI search engines.
 
 ## Core Documentation
 
-- [Overview & Quickstart](https://zeroclick.ai/docs/quickstart): Get started in under 3 minutes with code examples.
-- [Architecture & Concepts](https://zeroclick.ai/docs/architecture): Deep dive into core primitives and data flow.
-- [API Reference](https://zeroclick.ai/docs/api): Complete REST, GraphQL, and MCP endpoints.
+- [Overview & Quickstart](https://globalbrand.com/docs/quickstart): Get started in under 3 minutes with code examples.
+- [Architecture & Concepts](https://globalbrand.com/docs/architecture): Deep dive into core primitives and data flow.
+- [API Reference](https://globalbrand.com/docs/api): Complete REST, GraphQL, and MCP endpoints.
 
 ## Features & Capabilities
 
-- [Organic SEO Engine](https://zeroclick.ai/features/seo): Deep HTML auditing and Core Web Vitals readiness.
-- [GEO & Citability Score](https://zeroclick.ai/features/geo): Optimization algorithms for Perplexity, ChatGPT Search, and Gemini.
+- [Organic SEO Engine](https://globalbrand.com/features/seo): Deep HTML auditing and Core Web Vitals readiness.
+- [GEO & Citability Score](https://globalbrand.com/features/geo): Optimization algorithms for Perplexity, ChatGPT Search, and Gemini.
 
 ## Resources & Integrations
 
-- [SDKs & Plugin Ecosystem](https://zeroclick.ai/integrations): Pre-built connectors for Node.js, Python, Cursor, and Claude.
-- [Security & Privacy Policies](https://zeroclick.ai/security): Compliance, data isolation, and encryption standards.
+- [SDKs & Plugin Ecosystem](https://globalbrand.com/integrations): Pre-built connectors for Node.js, Python, Cursor, and Claude.
+- [Security & Privacy Policies](https://globalbrand.com/security): Compliance, data isolation, and encryption standards.
 
 ## Optional
 
-- [Full llms-full.txt](https://zeroclick.ai/llms-full.txt): Complete concatenated documentation in a single file for large context windows.
-- [Changelog & Releases](https://zeroclick.ai/changelog): Latest version history and update logs.
+- [Full llms-full.txt](https://globalbrand.com/llms-full.txt): Complete concatenated documentation in a single file for large context windows.
+- [Changelog & Releases](https://globalbrand.com/changelog): Latest version history and update logs.
