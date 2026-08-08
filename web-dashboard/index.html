@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Agent Plugin | The Ultimate Organic SEO, GEO & AEO Suite</title>
+  <meta name="description" content="Official showcase and interactive suite for SEO Agent Plugin (ZeroClickBoss) conforming to Agent Plugins v1.0.0 and MCP protocols." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background glow -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <header class="main-header">
+    <div class="header-container">
+      <div class="brand-container">
+        <div class="logo-orb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SEO Agent Plugin <span class="badge-spec">Agent-Plugins v1.0.0</span></div>
+          <div class="brand-subtitle">Organic SEO • GEO Citability • AEO Answer Engine • Zero-Click • llms.txt</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-indicator"><span class="dot"></span> MCP Server Ready</span>
+        <button class="btn btn-secondary" id="btnLoadSample">⚡ Učitaj primer</button>
+        <a href="https://agent-plugins.org/specification" target="_blank" rel="noopener" class="btn btn-outline">Spec v1.0.0 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="nav-section-title">VERTIKALE & ALATI</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="tab-geo">
+          <span class="nav-icon">🧠</span>
+          <span class="nav-label">GEO & Citability Score</span>
+          <span class="nav-pill">AI Search</span>
+        </button>
+        <button class="nav-item" data-tab="tab-seo">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">Organic SEO Auditor</span>
+          <span class="nav-pill">On-Page</span>
+        </button>
+        <button class="nav-item" data-tab="tab-llms">
+          <span class="nav-icon">📄</span>
+          <span class="nav-label">llms.txt Generator</span>
+          <span class="nav-pill">Standard</span>
+        </button>
+        <button class="nav-item" data-tab="tab-jsonld">
+          <span class="nav-icon">🕸️</span>
+          <span class="nav-label">Knowledge Graph (JSON-LD)</span>
+          <span class="nav-pill">Schema</span>
+        </button>
+        <button class="nav-item" data-tab="tab-robots">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">AI Bots & Robots.txt</span>
+          <span class="nav-pill">Directives</span>
+        </button>
+        <button class="nav-item" data-tab="tab-snippets">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Zero-Click Snippets</span>
+          <span class="nav-pill">AEO</span>
+        </button>
+        <button class="nav-item" data-tab="tab-spec">
+          <span class="nav-icon">🔌</span>
+          <span class="nav-label">MCP & Spec v1.0.0</span>
+          <span class="nav-pill">JSON-RPC</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="card-title-sm">Kompatibilni AI Klijenti</div>
+        <div class="client-tags">
+          <span class="tag">Claude Code</span>
+          <span class="tag">Cursor</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Antigravity</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="content-area">
+      <!-- TAB 1: GEO & Citability Score -->
+      <div id="tab-geo" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h2>GEO & AEO Citability Analyzer</h2>
+            <p class="panel-desc">Optimizacija sadržaja za Perplexity, ChatGPT Search, Gemini i Google AI Overviews citate.</p>
+          </div>
+          <button class="btn btn-primary" id="btnAnalyzeGeo">🚀 Analiziraj Citabilnost</button>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-header">
+              <label for="geoInputText">Tekst ili Članak za Analizu:</label>
+            </div>
+            <textarea id="geoInputText" class="code-editor" rows="12" placeholder="Unesite tekst, definiciju ili članak koji želite da rangirate u AI pretraživačima..."></textarea>
+          </div>
+
+          <div class="card result-card" id="geoResultCard">
+            <div class="score-display">
+              <div class="score-dial">
+                <div class="score-number" id="geoScoreVal">94</div>
+                <div class="score-max">/ 100</div>
+              </div>
+              <div class="score-details">
+                <div class="tier-badge" id="geoTierBadge">ELITE CITABILITY</div>
+                <div class="score-label">Verovatnoća citiranja u Perplexity & ChatGPT Search: <strong class="text-glow">Izuzetno visoka (94%)</strong></div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-val" id="geoMetricFacts">4.2%</div>
+                <div class="metric-name">Činjenična gustina</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="geoMetricClarity">95%</div>
+                <div class="metric-name">Jasnoća definicije</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="geoMetricQA">4</div>
+                <div class="metric-name">Q&A Naslova</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="geoMetricStructure">100%</div>
+                <div class="metric-name">Tabele i Liste</div>
+              </div>
+            </div>
+
+            <div class="insight-list" id="geoInsights"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Organic SEO Auditor -->
+      <div id="tab-seo" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Organic SEO Technical Auditor</h2>
+            <p class="panel-desc">Dubinska tehnička evaluacija HTML strukture, meta podataka, canonical taga i Core Web Vitals parametara.</p>
+          </div>
+          <button class="btn btn-primary" id="btnAnalyzeSeo">🔍 Pokreni SEO Audit</button>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-header">
+              <label for="seoInputHtml">HTML Izvor Stranice:</label>
+            </div>
+            <textarea id="seoInputHtml" class="code-editor" rows="12" placeholder="Nalepite HTML kod ili stranicu..."></textarea>
+          </div>
+
+          <div class="card result-card">
+            <div class="score-display">
+              <div class="score-dial">
+                <div class="score-number" id="seoScoreVal">95</div>
+                <div class="score-max">/ 100</div>
+              </div>
+              <div class="score-details">
+                <div class="tier-badge tier-a" id="seoGradeBadge">OCENA A+</div>
+                <div class="score-label" id="seoSummaryText">Savršena tehnička priprema za organsko indeksiranje.</div>
+              </div>
+            </div>
+
+            <div class="audit-sections" id="seoAuditBreakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: llms.txt Generator -->
+      <div id="tab-llms" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>llms.txt & llms-full.txt Arhitekta</h2>
+            <p class="panel-desc">Generisanje standardizovanog indeksa za AI scraper modele po llmstxt.org specifikaciji.</p>
+          </div>
+          <button class="btn btn-primary" id="btnGenLlms">⚡ Generiši llms.txt</button>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="form-group">
+              <label>Naziv Projekta / Sajta:</label>
+              <input type="text" id="llmsProjectName" class="form-control" value="SEO Agent Platform" />
+            </div>
+            <div class="form-group">
+              <label>Kratak Sažetak (1-2 rečenice):</label>
+              <input type="text" id="llmsSummary" class="form-control" value="Vodeća platforma za optimizaciju organskog pretraživanja i AI odgovora." />
+            </div>
+            <div class="form-group">
+              <label>Osnovni URL Domena:</label>
+              <input type="text" id="llmsBaseUrl" class="form-control" value="https://seoagent.org" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header justify-between">
+              <span>Pregled llms.txt:</span>
+              <button class="btn btn-sm btn-outline" id="btnCopyLlms">📋 Kopiraj</button>
+            </div>
+            <pre class="code-preview"><code id="llmsOutputCode"># Učitavanje...</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: JSON-LD Knowledge Graph -->
+      <div id="tab-jsonld" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>JSON-LD Knowledge Graph Triples</h2>
+            <p class="panel-desc">Povezivanje entiteta (Organization, WebSite, Article, sameAs Wikidata) za Google AI & Perplexity entitetski graf.</p>
+          </div>
+          <button class="btn btn-primary" id="btnGenJsonLd">🕸️ Generiši JSON-LD</button>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="form-group">
+              <label>Naziv Entiteta / Brend:</label>
+              <input type="text" id="jsonBrandName" class="form-control" value="ZeroClickBoss AI" />
+            </div>
+            <div class="form-group">
+              <label>Zvanični URL:</label>
+              <input type="text" id="jsonUrl" class="form-control" value="https://zeroclickboss.io" />
+            </div>
+            <div class="form-group">
+              <label>sameAs Autoritet Linkovi (Wikidata, GitHub, X):</label>
+              <textarea id="jsonSameAs" class="form-control" rows="3">https://github.com/agentplugins/seo-agent-plugin
+https://twitter.com/zeroclickboss
+https://www.wikidata.org/wiki/Q11660</textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header justify-between">
+              <span>schema.org @graph (JSON-LD):</span>
+              <button class="btn btn-sm btn-outline" id="btnCopyJsonLd">📋 Kopiraj</button>
+            </div>
+            <pre class="code-preview"><code id="jsonLdOutputCode">{}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: AI Bots & Robots.txt -->
+      <div id="tab-robots" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>AI Crawler Directives & Robots.txt</h2>
+            <p class="panel-desc">Granularno upravljanje dozvolama za GPTBot, PerplexityBot, ClaudeBot, Google-Extended i Applebot.</p>
+          </div>
+          <button class="btn btn-primary" id="btnGenRobots">🛡️ Ažuriraj Robots.txt</button>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="form-group">
+              <label>Politika Pristupa AI Botovima:</label>
+              <select id="robotsPolicySelect" class="form-control">
+                <option value="MAX_AI_VISIBILITY">Maksimalna AI Vidljivost (Svi AI botovi dozvoljeni za citiranje)</option>
+                <option value="SEARCH_ONLY_NO_TRAINING">Samo AI Pretraga (Dozvoli Perplexity/ChatGPT-User, blokiraj sirovi scraping)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Sitemap URL:</label>
+              <input type="text" id="robotsSitemapUrl" class="form-control" value="https://example.com/sitemap.xml" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header justify-between">
+              <span>Generisani robots.txt:</span>
+              <button class="btn btn-sm btn-outline" id="btnCopyRobots">📋 Kopiraj</button>
+            </div>
+            <pre class="code-preview"><code id="robotsOutputCode"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Zero-Click Snippets -->
+      <div id="tab-snippets" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Zero-Click Snippet Formatter</h2>
+            <p class="panel-desc">Konverzija sirovog teksta u definicione blokove od 45-55 reči, tabele poređenja i numerisane korake.</p>
+          </div>
+          <button class="btn btn-primary" id="btnGenSnippets">⚡ Formatiraj Snippete</button>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="form-group">
+              <label>Naziv Teme / Pojma:</label>
+              <input type="text" id="snippetTopic" class="form-control" value="Generative Engine Optimization (GEO)" />
+            </div>
+            <div class="form-group">
+              <label>Suština i Definicija:</label>
+              <textarea id="snippetSummary" class="form-control" rows="4">je napredna metodologija optimizacije veb stranica koja obezbeđuje da sadržaj bude prepoznat, tačno sintetizovan i direktno citiran od strane veštačke inteligencije u odgovorima bez potrebe za klasičnim klikom.</textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>Spremni Formati za Google AI Overviews & Perplexity:</span>
+            </div>
+            <div id="snippetFormatsContainer" class="snippet-formats"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: Spec & MCP Inspector -->
+      <div id="tab-spec" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Agent Plugins v1.0.0 Specifikacija & MCP Status</h2>
+            <p class="panel-desc">Prikaz manifesta po standardu sa agent-plugins.org i registrovane liste MCP alata.</p>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-header">
+              <span>Glavni Manifest (plugin.json):</span>
+            </div>
+            <pre class="code-preview"><code id="specPluginJson"></code></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>MCP Konfiguracija (mcp.json):</span>
+            </div>
+            <pre class="code-preview"><code id="specMcpJson"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

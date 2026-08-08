@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "seo-agent-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./bin/mcp-server.js"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

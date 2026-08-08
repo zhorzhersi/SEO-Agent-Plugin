@@ -1,0 +1,25 @@
+{
+  "organizationTemplate": {
+    "@type": "Organization",
+    "@id": "https://example.com/#organization",
+    "name": "Brand Name",
+    "url": "https://example.com",
+    "sameAs": [
+      "https://wikidata.org/wiki/...",
+      "https://github.com/..."
+    ]
+  },
+  "faqTemplate": {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does GEO work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GEO optimizes content for direct factual ingestion by LLMs."
+        }
+      }
+    ]
+  }
+}

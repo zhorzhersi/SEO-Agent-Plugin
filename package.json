@@ -1,0 +1,36 @@
+{
+  "name": "seo-agent-plugin",
+  "version": "1.0.0",
+  "description": "The Ultimate Agent Plugin for Next-Gen Organic SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and Zero-Click Ecosystem Dominance.",
+  "main": "bin/mcp-server.js",
+  "type": "commonjs",
+  "bin": {
+    "seo-agent-mcp": "./bin/mcp-server.js",
+    "seo-agent-cli": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/mcp-server.js",
+    "cli": "node bin/cli.js",
+    "test": "node test/run-tests.js",
+    "dashboard": "node bin/serve-dashboard.js"
+  },
+  "keywords": [
+    "agent-plugins",
+    "mcp",
+    "seo",
+    "geo",
+    "aeo",
+    "zero-click",
+    "ai-search",
+    "llms-txt",
+    "knowledge-graph",
+    "perplexity",
+    "chatgpt-search",
+    "google-ai-overviews"
+  ],
+  "author": "SEO Agent Plugin Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

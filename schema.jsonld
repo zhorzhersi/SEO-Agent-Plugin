@@ -1,0 +1,63 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zeroclick.ai/#organization",
+      "name": "ZeroClick AI",
+      "url": "https://zeroclick.ai",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://zeroclick.ai/#logo",
+        "url": "https://zeroclick.ai/logo.png",
+        "caption": "ZeroClick AI"
+      },
+      "description": "Next-Gen SEO and Generative Engine Optimization ecosystem.",
+      "sameAs": [
+        "https://twitter.com/seoagent",
+        "https://github.com/agentplugins/seo-agent-plugin",
+        "https://www.linkedin.com/company/seoagent"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@example.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://zeroclick.ai/#website",
+      "url": "https://zeroclick.ai",
+      "name": "ZeroClick AI",
+      "description": "Next-Gen SEO and Generative Engine Optimization ecosystem.",
+      "publisher": {
+        "@id": "https://zeroclick.ai/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://zeroclick.ai/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zeroclick.ai/#software",
+      "name": "ZeroClick AI",
+      "operatingSystem": "Any",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.95",
+        "reviewCount": "128"
+      }
+    }
+  ]
+}

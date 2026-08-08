@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seo-agent-plugin",
+  "version": "1.0.0",
+  "description": "The Ultimate Agent Plugin for Next-Gen Organic SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and Zero-Click Ecosystem Dominance.",
+  "author": {
+    "name": "SEO Agent Plugin Contributors",
+    "url": "https://github.com/agentplugins/seo-agent-plugin"
+  },
+  "homepage": "https://agent-plugins.org",
+  "repository": "https://github.com/agentplugins/seo-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "zero-click",
+    "ai-search",
+    "llms-txt",
+    "knowledge-graph",
+    "perplexity",
+    "chatgpt-search",
+    "google-ai-overviews",
+    "agent-plugins",
+    "mcp"
+  ],
+  "extensions": {
+    "org.agent-plugins.seo": {
+      "version": "1.0.0",
+      "verticals": [
+        "organic-seo",
+        "geo-aeo-zero-click"
+      ],
+      "toolsCount": 7,
+      "skillsCount": 4
+    }
+  }
+}
